@@ -1,12 +1,8 @@
-﻿using Android.Renderscripts;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Windows.Input;
+﻿using System.Windows.Input;
 
 namespace Calculator.ViewModel
 {
-    public class CalcViewModel:BindableObject
+    public class CalcViewModel : BindableObject
     {
         private long _n1;
         private long _n2;
@@ -34,27 +30,67 @@ namespace Calculator.ViewModel
         }
 
         public ICommand NumberClick { get; }
-         public CalcViewModel()
-          {
-                NumberClick = new Command<string>(OnNumberClick);
-          }
-
+        public ICommand ClearAll { get; }
+        public ICommand Delete { get; }
+        public ICommand Insert { get; }
+        public CalcViewModel()
+        {
+            NumberClick = new Command<string>(OnNumberClick);
+            ClearAll = new Command(Clear);
+            Delete = new Command(DeleteLast);
+            Insert = new Command<string>(SetOperation);
+        }
+        private void DeleteLast()
+        {
+            if (_operation == null)
+            {
+                _n1 /= 10;
+            }
+            else
+            {
+                if (_n2 == 0)
+                {
+                    _operation = null;
+                    SetViewResponse();
+                    return;
+                }
+                _n2 /= 10;
+            }
+            SetViewResponse();
+        }
+        private void Clear()
+        {
+            _n2 = 0;
+            _n1 = 0;
+            _operation = null;
+            SetViewResponse();
+        }
         private void OnNumberClick(string num)
         {
             var n = int.Parse(num);
-            if(_operation == null)
+            if (_operation == null)
             {
                 _n1 *= 10;
                 _n1 += n;
                 var a = (_n2 == 0) ? "" : _n2.ToString();
-                ViewResult = $"{_n1}{_operation}{a}";
             }
             else
             {
                 _n2 *= 10;
                 _n2 += n;
-                ViewResult = $"{_n1}{_operation}{_n2}";
             }
+            SetViewResponse();
+        }
+        private void SetViewResponse()
+        {
+            var a = (_n2 == 0) ? "" : _n2.ToString();
+            var b = (_n1 == 0) ? "" : _n1.ToString();
+            ViewResult = $"{b}{_operation}{a}";
+        }
+        private void SetOperation(string op)
+        {
+            _operation = op;
+            SetViewResponse();
         }
 
     }
