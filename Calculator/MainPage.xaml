@@ -5,30 +5,31 @@
              x:DataType="local:CalcViewModel"
              x:Class="Calculator.MainPage" NavigationPage.HasNavigationBar="False">
 
-            <Grid Padding="10"
+    <Grid Padding="10"
              BackgroundColor="Black" RowDefinitions="*,auto">
 
-            <StackLayout Orientation="Vertical"   VerticalOptions="Fill"   Grid.Row="0" >
-                <Label HorizontalTextAlignment="End" VerticalOptions="EndAndExpand"  Text="{Binding ViewResult}" FontSize="60" HorizontalOptions="End" TextColor="White" Margin="10"/>
-            </StackLayout>
-            <Grid Grid.Row="1" RowSpacing="20" ColumnSpacing="20"  RowDefinitions="*,*,*,*,*" ColumnDefinitions="*,*,*,*">
-                <Button Grid.Row="0" Grid.Column="0" Text="C" TextColor="#df8436" Command="{Binding ClearAll}"/>
-                <Button Grid.Row="0" Grid.Column="1" ImageSource="backspace.svg"  Command="{Binding Delete}" />
-                <Button Grid.Row="0" Grid.Column="3" CommandParameter="/" ImageSource="divide.svg"  Command="{Binding Insert}" />
-                <Button Grid.Row="1" Grid.Column="3" CommandParameter="x" ImageSource="x.svg"  Command="{Binding Insert}" />
-                <Button Grid.Row="2" Grid.Column="3" CommandParameter="+" ImageSource="plus.svg"  Command="{Binding Insert}" />
-                <Button Grid.Row="3" Grid.Column="3" CommandParameter="-" ImageSource="dash.svg"  Command="{Binding Insert}" />
-                <Button Text="7" Grid.Row="1" Grid.Column="0"   Command="{Binding NumberClick}" CommandParameter="7" /> 
-                <Button Text="8" Grid.Row="1" Grid.Column="1"   Command="{Binding NumberClick}" CommandParameter="8" /> 
-                <Button Text="9" Grid.Row="1" Grid.Column="2"   Command="{Binding NumberClick}" CommandParameter="9" /> 
-                <Button Text="4" Grid.Row="2" Grid.Column="0"   Command="{Binding NumberClick}" CommandParameter="4" /> 
-                <Button Text="5" Grid.Row="2" Grid.Column="1"   Command="{Binding NumberClick}" CommandParameter="5" /> 
-                <Button Text="6" Grid.Row="2" Grid.Column="2"   Command="{Binding NumberClick}" CommandParameter="6" /> 
-                <Button Text="1" Grid.Row="3" Grid.Column="0"   Command="{Binding NumberClick}" CommandParameter="1" /> 
-                <Button Text="2" Grid.Row="3" Grid.Column="1"   Command="{Binding NumberClick}" CommandParameter="2" /> 
-                <Button Text="3" Grid.Row="3" Grid.Column="2"   Command="{Binding NumberClick}" CommandParameter="3" /> 
-                <Button Text="0" Grid.Row="4" Grid.Column="1"   Command="{Binding NumberClick}" CommandParameter="0" /> 
-            </Grid>
-            </Grid>
+        <StackLayout Orientation="Vertical"   VerticalOptions="Fill"   Grid.Row="0" >
+            <Label HorizontalTextAlignment="End"  VerticalOptions="EndAndExpand"  Text="{Binding ViewResult}" FontSize="60" TextColor="White" Margin="10"/>
+        </StackLayout>
+        <Grid Grid.Row="1" RowSpacing="20" ColumnSpacing="20"  RowDefinitions="*,*,*,*,*" ColumnDefinitions="*,*,*,*">
+            <Button Grid.Row="0" Grid.Column="0" Text="C" TextColor="#df8436" Command="{Binding ClearAll}"/>
+            <Button Grid.Row="0" Grid.Column="1" ImageSource="backspace.svg"  Command="{Binding Delete}" />
+            <Button Grid.Row="0" Grid.Column="3"  CommandParameter="/" ImageSource="divide.svg"  Command="{Binding Insert}" />
+            <Button Grid.Row="1" Grid.Column="3" TextColor="#df8436"  CommandParameter="x" Text="x"  Command="{Binding Insert}" />
+            <Button Grid.Row="2" Grid.Column="3" TextColor="#df8436" CommandParameter="+" Text="+"  Command="{Binding Insert}" />
+            <Button Grid.Row="3" Grid.Column="3" TextColor="#df8436" CommandParameter="-" Text="-"  Command="{Binding Insert}" />
+            <Button Grid.Row="4" Grid.Column="3" Background="#df8436" Text="="  Command="{Binding Answer}" />
+            <Button Text="7" Grid.Row="1" Grid.Column="0"   Command="{Binding NumberClick}" CommandParameter="7" />
+            <Button Text="8" Grid.Row="1" Grid.Column="1"   Command="{Binding NumberClick}" CommandParameter="8" />
+            <Button Text="9" Grid.Row="1" Grid.Column="2"   Command="{Binding NumberClick}" CommandParameter="9" />
+            <Button Text="4" Grid.Row="2" Grid.Column="0"   Command="{Binding NumberClick}" CommandParameter="4" />
+            <Button Text="5" Grid.Row="2" Grid.Column="1"   Command="{Binding NumberClick}" CommandParameter="5" />
+            <Button Text="6" Grid.Row="2" Grid.Column="2"   Command="{Binding NumberClick}" CommandParameter="6" />
+            <Button Text="1" Grid.Row="3" Grid.Column="0"   Command="{Binding NumberClick}" CommandParameter="1" />
+            <Button Text="2" Grid.Row="3" Grid.Column="1"   Command="{Binding NumberClick}" CommandParameter="2" />
+            <Button Text="3" Grid.Row="3" Grid.Column="2"   Command="{Binding NumberClick}" CommandParameter="3" />
+            <Button Text="0" Grid.Row="4" Grid.Column="1"   Command="{Binding NumberClick}" CommandParameter="0" />
+        </Grid>
+    </Grid>
 
 </ContentPage>

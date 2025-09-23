@@ -4,8 +4,8 @@ namespace Calculator.ViewModel
 {
     public class CalcViewModel : BindableObject
     {
-        private long _n1;
-        private long _n2;
+        private double _n1;
+        private double _n2;
         private string _result;
         private string _viewResult;
         private string _operation;
@@ -33,18 +33,21 @@ namespace Calculator.ViewModel
         public ICommand ClearAll { get; }
         public ICommand Delete { get; }
         public ICommand Insert { get; }
+        public ICommand Answer { get; }
         public CalcViewModel()
         {
             NumberClick = new Command<string>(OnNumberClick);
             ClearAll = new Command(Clear);
             Delete = new Command(DeleteLast);
             Insert = new Command<string>(SetOperation);
+            Answer = new Command(Calculate);
         }
         private void DeleteLast()
         {
             if (_operation == null)
             {
                 _n1 /= 10;
+                _n1 = Math.Floor(_n1);
             }
             else
             {
@@ -55,6 +58,7 @@ namespace Calculator.ViewModel
                     return;
                 }
                 _n2 /= 10;
+                _n2 = Math.Floor(_n2);
             }
             SetViewResponse();
         }
@@ -92,6 +96,33 @@ namespace Calculator.ViewModel
             _operation = op;
             SetViewResponse();
         }
-
+        private void Calculate()
+        {
+            double res = 0;
+            switch (_operation)
+            {
+                case "+":
+                    res = _n1 + _n2;
+                    break;
+                case "-":
+                    res = _n1 - _n2;
+                    break;
+                case "x":
+                    res = _n1 * _n2;
+                    break;
+                case "/":
+                    if (_n2 == 0)
+                    {
+                        Result = "Error";
+                        return;
+                    }
+                    res = _n1 / _n2;
+                    break;
+            }
+            _n1 = res;
+            _n2 = 0;
+            _operation = null;
+            SetViewResponse();
+        }
     }
 }
